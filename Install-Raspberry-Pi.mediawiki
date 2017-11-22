@@ -8,7 +8,9 @@ Télécharger à l'adresse suivante :
 Décompresser ensuite pour obtenir un .img
 
 Utiliser win32diskimager-v0.9-binary pour copier l'image sur la carte SD
- Exemple : E:\Logiciels\Raspberry Pi\Logiciels\win32diskimager-v0.9-binary
+
+Exemple : 
+ E:\Logiciels\Raspberry Pi\Logiciels\win32diskimager-v0.9-binary
 
 Préparation du Raspberry :
 * Brancher HDMI
