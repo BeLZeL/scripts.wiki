@@ -1,0 +1,7 @@
+= Installation =
+
+Paquets supplémentaires : <code>sudo aptitude install mediawiki</code>
+
+Accès : <code>http://192.168.0.xx/mediawiki/index.php</code>
+
+Setup web du wiki : <code>http://192.168.0.xx/mediawiki/mw-config/index.php</code>
