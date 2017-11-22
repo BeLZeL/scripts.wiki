@@ -1,0 +1,77 @@
+= Installation par défaut =
+
+Télécharger à l'adresse suivante :
+* https://www.raspberrypi.org/downloads/raspbian/
+* Raspbian Stretch Lite
+* Minimal image based on Debian Stretch
+
+Décompresser ensuite pour obtenir un .img
+
+Utiliser win32diskimager-v0.9-binary pour copier l'image sur la carte SD
+ Exemple : E:\Logiciels\Raspberry Pi\Logiciels\win32diskimager-v0.9-binary
+
+Préparation du Raspberry :
+* Brancher HDMI
+* Brancher Clavier
+* Mettre carte SD
+* Alimentation
+* Se connecter : login:pi / mdp:raspberry (attention QWERTY !!!)
+
+Configuration :
+ $ sudo raspi-config
+ * Resize Carte SD
+ * Activer SSH
+ $ sudo shutdown -r 0
+
+Puis se connecter en ssh avec Putty :
+ * 192.168.0.xx:22
+ * login:pi / mdp:raspberry (normalement AZERTY ?!)
+ $ passwd
+ $ sudo raspi-config
+ * Change User Password (si pas passwd)
+ * fr_FR@UTF-8 (pas EURO sinon problème d'accent), Europe/Paris, Clavier français
+ * Change timezone
+ $ sudo shutdown -r 0
+
+= Configuration =
+
+Paquets supplémentaires :
+ sudo aptitude update && sudo aptitude upgrade && sudo aptitude install vim screen git
+ sudo aptitude dist-upgrade
+ sudo rpi-update && sudo reboot
+
+== SSH ==
+
+Configurer le port SSH sur 2200 :
+ sudo sed -i 's/^[#]Port 22$/Port 2200/g' /etc/ssh/sshd_config
+
+== Freebox ==
+
+Monter la Freebox :
+ $ sudo su
+ # echo "//mafreebox.freebox.fr/Disque\040dur /media/Freebox cifs _netdev,rw,users,exec,iocharset=utf8,uid=1000,sec=none,file_mode=0777,dir_mode=0777 0 0" >> /etc/fstab
+ # exit
+ $ sudo mount -a
+ $ ls /media/Freebox 
+
+== Conf et Backup ==
+
+Installation des scripts :
+ ln -s /media/Freebox/Raspberry_Git/scripts/raspberry/ scripts_git
+ mkdir scripts && cd $_
+ for file in backup_full.sh  backup_light.sh  cron_upgrade.sh  backup_git.sh  check_remote_dir.sh ; do ln -s /media/Freebox/Raspberry_Git/scripts/raspberry/${file}; done
+
+Configurer ~/.bashrc pour les backups :
+ echo "source ~/.bashrc" >> ~/.bash_profile
+ echo "export REMOTE_DIR=/media/Freebox/<something>" >> ~/.bash_profile
+ source  ~/.bash_profile
+ ln -s /media/Freebox/<something> remote
+
+Configurer ~/.bash_aliases :
+ ln -s /media/Freebox/Raspberry_Git/scripts/bash/bash_aliases .bash_aliases
+
+Configurer activer l'alias "ll" :
+ sed -i 's/^#alias ll=/alias ll=/g' ~/.bashrc
+
+Installer les cron
+ crontab /media/Freebox/Raspberry_Git/scripts/raspberry/crontab
