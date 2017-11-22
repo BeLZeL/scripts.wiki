@@ -5,3 +5,105 @@ Paquets supplémentaires : <code>sudo aptitude install mediawiki</code>
 Accès : <code>http://192.168.0.xx/mediawiki/index.php</code>
 
 Setup web du wiki : <code>http://192.168.0.xx/mediawiki/mw-config/index.php</code>
+
+= Récupéreration depuis un backup =
+
+Récupération et extraction depuis un :
+ cp /media/Freebox/Raspberry/backup_light_20171008.txz .
+ tar -xvJf backup_light_20171008.txz
+
+LocalSettings :
+ sudo cp /media/Freebox/Raspberry/mediawiki/LocalSettings.php /etc/mediawiki/
+
+Images :
+ sudo cp -r /media/Freebox/Raspberry/mediawiki/images /var/lib/mediawiki
+
+Create Empty Database
+ sudo mysql --user=root --password
+ Enter password:
+ Welcome to the MariaDB monitor.  Commands end with ; or \g.
+ Your MariaDB connection id is 3
+ Server version: 10.1.23-MariaDB-9+deb9u1 Raspbian 9.0
+ 
+ Copyright (c) 2000, 2017, Oracle, MariaDB Corporation Ab and others.
+ 
+ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+ 
+ MariaDB [(none)]> CREATE DATABASE wikidb;
+ Query OK, 1 row affected (0.00 sec)
+ 
+ MariaDB [(none)]> quit
+ Bye
+
+Re-insert Previous Database
+ sudo mysql --user=root --password wikidb < /media/Freebox/Raspberry/wikidb.sql
+ Enter password:
+
+Conf Apache avec ServerName (?) :
+ pi@raspberrypi ~ $ cat /etc/apache2/apache2.conf | head -n1
+ ServerName localhost
+
+Activation du wiki (si pas déjà fait ?) :
+ sudo ln -s /var/lib/mediawiki /var/www/html
+Ou :
+ sudo apt-get install vim
+ sudo vim /etc/mediawiki/apache.conf
+ Retirer le # devant la ligne :
+ #Alias /mediawiki /var/lib/mediawiki
+ sudo apache2ctl restart
+
+= Erreurs =
+
+== Setup Wiki : Couldn't connect to 'root'@'localhost' ==
+
+Il faut pouvoir se connecter sans sudo à mysql :
+ sudo /etc/init.d/mysql stop
+ sudo mysqld --skip-grant-tables
+ ---> restart new terminal ?
+ sudo mysql -u root
+ mysql> GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY '<password>' WITH GRANT OPTION; 
+ mysql> flush privileges;
+ mysql> quit
+ sudo killall mysqld
+ sudo /etc/init.d/mysql start
+
+Eventuellement :
+ sudo chmod -R 755 /var/lib/mysql/
+
+== Setup Wiki : problème de skin ==
+
+Dans LocalSettings :
+ wfLoadSkin( 'CologneBlue' );
+ wfLoadSkin( 'Modern' );
+ wfLoadSkin( 'MonoBook' );
+ wfLoadSkin( 'Vector' );
+ $wgDefaultSkin = 'modern';
+
+== Upload Images ==
+
+Si problème d'upload d'image et/ou erreur :
+ Exception encountered, of type "LocalFileLockError"
+
+Résolution :
+ sudo chown -R  www-data /var/lib/mediawiki/images
+
+== access.log et error.log ==
+
+Aller dans :
+ /var/log/www
+
+== PHP pas disponible ==
+
+Tester :
+ echo "<?php phpinfo(); ?>" > /var/www/html/phpinfo.php
+ http://<ip>/html/phpinfo.php
+
+Si le php n'est pas dispo dans apache :
+ dpkg-reconfigure php7.0-fpm
+ dpkg-reconfigure apache2
+
+Eventuellement :
+ a2enmod proxy_fcgi setenvif
+ a2enconf php7.0-fpm
+ http://opensharing.fr/mediawiki-installation-serveur
+ https://forum.ubuntu-fr.org/viewtopic.php?id=1974111
