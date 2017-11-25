@@ -86,3 +86,17 @@ Configurer ~/.bashrc pour les backups :
 
 Installer les cron
  crontab /media/Freebox/Raspberry_Git/scripts/raspberry/crontab
+
+= Configuration Git =
+
+Lancer les commandes suivantes :
+ git config --global user.name "pi_<something>"
+ git config --global user.email "pi_<something>@localhost"
+ git config --global alias.lola "log --graph --decorate --pretty=oneline --abbrev-commit --all --date=local"
+Résultat dans ~/.gitconfig :
+ cat .gitconfig
+ [user]
+        email = pi_gpio@localhost
+        name = pi_gpio
+ [alias]
+        lola = log --graph --decorate --pretty=oneline --abbrev-commit --all --date=local
