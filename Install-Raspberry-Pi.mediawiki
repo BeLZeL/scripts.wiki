@@ -63,7 +63,7 @@ Forcer l'écriture des blocks à 0, fortement recommandé si on souhaite backup�
  dd if=/dev/zero of=asdf.txt ; rm -f asdf.txt
  sudo reboot
 
-== Conf et Backup ==
+= Configuration du Backup =
 
 Installation des scripts :
  ln -s /media/Freebox/Raspberry_Git/scripts/raspberry/ scripts_git
