@@ -72,17 +72,17 @@ Installation des scripts :
  mkdir scripts && cd $_
  for file in backup_full.sh  backup_light.sh  cron_upgrade.sh  backup_git.sh  check_remote_dir.sh ; do ln -s /media/Freebox/Raspberry_Git/scripts/raspberry/${file}; done
 
-Configurer ~/.bashrc pour les backups :
- echo "source ~/.bashrc" >> ~/.bash_profile
- echo "export REMOTE_DIR=/media/Freebox/<something>" >> ~/.bash_profile
- source  ~/.bash_profile
- ln -s /media/Freebox/<something> remote
-
 Configurer ~/.bash_aliases :
  ln -s /media/Freebox/Raspberry_Git/scripts/bash/bash_aliases .bash_aliases
 
 Configurer activer l'alias "ll" :
  sed -i 's/^#alias ll=/alias ll=/g' ~/.bashrc
+
+Configurer ~/.bashrc pour les backups :
+ echo "source ~/.bashrc" >> ~/.bash_profile
+ echo "export REMOTE_DIR=/media/Freebox/<something>" >> ~/.bash_profile
+ source  ~/.bash_profile
+ cd && ln -s /media/Freebox/<something> remote
 
 Installer les cron
  crontab /media/Freebox/Raspberry_Git/scripts/raspberry/crontab
