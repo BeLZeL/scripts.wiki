@@ -41,8 +41,6 @@ Paquets supplémentaires :
  sudo aptitude update && sudo aptitude upgrade && sudo aptitude install vim screen git
  sudo aptitude dist-upgrade
  sudo rpi-update
- dd if=/dev/zero of=asdf.txt ; rm -f asdf.txt
- sudo reboot
 
 == SSH ==
 
@@ -57,6 +55,12 @@ Monter la Freebox :
  # exit
  $ sudo mount -a
  $ ls /media/Freebox 
+
+== Optimized Free Space ==
+
+Forcer l'écriture des blocks à 0, fortement recommandé si on souhaite backupé la carte SD ensuite :
+ dd if=/dev/zero of=asdf.txt ; rm -f asdf.txt
+ sudo reboot
 
 == Conf et Backup ==
 
