@@ -75,7 +75,7 @@ Installation des scripts :
 Configurer ~/.bash_aliases :
  ln -s /media/Freebox/Raspberry_Git/scripts/bash/bash_aliases .bash_aliases
 
-Configurer activer l'alias "ll" :
+Activer l'alias "ll" :
  sed -i 's/^#alias ll=/alias ll=/g' ~/.bashrc
 
 Configurer ~/.bashrc pour les backups :
