@@ -17,22 +17,22 @@ Préparation du Raspberry :
 * Brancher Clavier
 * Mettre carte SD
 * Alimentation
-* Se connecter : login:pi / mdp:raspberry (attention QWERTY !!!)
+* Se connecter : login:pi / mdp:rqspberry (attention QWERTY !!!)
 
 Configuration :
  $ sudo raspi-config
- * Resize Carte SD
- * Activer SSH
+ * Interfacing Options / Activer SSH
+ * Advanced Options / Resize Carte SD
  $ sudo shutdown -r 0
 
 Puis se connecter en ssh avec Putty :
  * 192.168.0.xx:22
- * login:pi / mdp:raspberry (normalement AZERTY ?!)
- $ passwd
+ * login:pi / mdp:raspberry (normalement AZERTY)
  $ sudo raspi-config
- * Change User Password (si pas passwd)
- * fr_FR@UTF-8 (pas EURO sinon problème d'accent), Europe/Paris, Clavier français
- * Change timezone
+ * Change User Password
+ * Localisation Options / Change Locale : fr_FR.UTF-8 (pas EURO sinon problème d'accent)
+ * Localisation Options / Change timezone (Europe/Paris)
+ * Update
  $ sudo shutdown -r 0
 
 = Configuration =
@@ -40,7 +40,9 @@ Puis se connecter en ssh avec Putty :
 Paquets supplémentaires :
  sudo aptitude update && sudo aptitude upgrade && sudo aptitude install vim screen git
  sudo aptitude dist-upgrade
- sudo rpi-update && sudo reboot
+ sudo rpi-update
+ dd if=/dev/zero of=asdf.txt ; rm -f asdf.txt
+ sudo reboot
 
 == SSH ==
 
