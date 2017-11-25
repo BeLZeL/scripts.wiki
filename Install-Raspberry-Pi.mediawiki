@@ -82,7 +82,7 @@ Configurer ~/.bashrc pour les backups :
  echo "source ~/.bashrc" >> ~/.bash_profile
  echo "export REMOTE_DIR=/media/Freebox/<something>" >> ~/.bash_profile
  source  ~/.bash_profile
- cd && ln -s /media/Freebox/<something> remote
+ ln -s /media/Freebox/<something> ~/remote
 
 Installer les cron
  crontab /media/Freebox/Raspberry_Git/scripts/raspberry/crontab
