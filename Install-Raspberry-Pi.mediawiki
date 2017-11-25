@@ -54,6 +54,8 @@ Monter la Freebox :
  # mkdir /media/Freebox
  # echo "//mafreebox.freebox.fr/Disque\040dur /media/Freebox cifs _netdev,rw,users,exec,iocharset=utf8,uid=1000,sec=none,file_mode=0777,dir_mode=0777 0 0" >> /etc/fstab
  # exit
+Pour tester
+ $ sudo shutdown -r 0
  $ sudo mount -a
  $ ls /media/Freebox 
 
@@ -61,7 +63,7 @@ Monter la Freebox :
 
 Forcer l'écriture des blocks à 0, fortement recommandé si on souhaite backupé la carte SD ensuite :
  dd if=/dev/zero of=asdf.txt ; rm -f asdf.txt
- sudo reboot
+ sudo shutdown -r 0
 
 = Configuration du Backup =
 
