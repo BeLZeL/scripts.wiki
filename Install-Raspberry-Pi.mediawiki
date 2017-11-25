@@ -51,6 +51,7 @@ Configurer le port SSH sur 2200 :
 
 Monter la Freebox :
  $ sudo su
+ # mkdir /media/Freebox
  # echo "//mafreebox.freebox.fr/Disque\040dur /media/Freebox cifs _netdev,rw,users,exec,iocharset=utf8,uid=1000,sec=none,file_mode=0777,dir_mode=0777 0 0" >> /etc/fstab
  # exit
  $ sudo mount -a
