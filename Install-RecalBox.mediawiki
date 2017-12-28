@@ -20,9 +20,8 @@
 * Quitter : Hotkey + Start
 * Rembobinage : Hotkey + Left
 * Screenshot : Hotkey + L1
-* Save State : Hotkey + Y
-* Load State : Hotkey + X
-* Shutdown : Start puis Select
+* Save State : Hotkey + X
+* Load State : Hotkey + Y
 * Changer de shader : Hotkey + L2 / R2
 
 = Todo =
