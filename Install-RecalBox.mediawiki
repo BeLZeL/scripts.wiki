@@ -1,0 +1,47 @@
+= Installation  =
+
+* https://www.recalbox.com/diyrecalbox
+* https://github.com/recalbox/recalbox-os/wiki/Home-%28FR%29
+* Télécharger l'image Raspberry Pi 3 à l'adresse suivante : https://archive.recalbox.com/
+* Décompresser ensuite pour obtenir un .img
+* Utiliser win32diskimager-v0.9-binary pour copier l'image sur la carte SD
+* Brancher ensuite une manette et allumer le raspberry
+
+= Configuration de la manette =
+
+* https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#3---controller-settings
+* Par défaut, il semble que la manette Xbox 360 BT ne soit pas correctement reconnue
+* Aller dans les Settings (Bouton B or Start) puis Controller Settings puis redéfinir les touches
+* Il est obligatoire de définir une hotkey pour gérer RecalBox.
+
+= Raccourcis clavier =
+
+* https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#iv---during-the-game
+* Quitter : Hotkey + Start
+* Rembobinage : Hotkey + Left
+* Screenshot : Hotkey + L1
+* Save State : Hotkey + Y
+* Load State : Hotkey + X
+* Shutdown : Start puis Select
+* Changer de shader : Hotkey + L2 / R2
+
+= Todo =
+
+* Bordure Ecran :
+** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#b---other
+** https://github.com/recalbox/recalbox-os/wiki/Notice-%28FR%29#b---autres-probl%C3%A8mes
+** https://github.com/recalbox/recalbox-os/wiki/Overscan-settings-%28FR%29
+** https://github.com/recalbox/recalbox-os/wiki/Overscan-settings-(EN)
+
+* Network :
+** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#vi---network-features
+
+* Récupérer homebrew ou hacks :
+ Super Mario Bros 4 (hack de Super Mario World)
+ Legend Of Zelda - Parallels Worlds (hack de A link to the past) 
+
+* RecalBox.conf :
+** https://github.com/recalbox/recalbox-os/wiki/recalbox.conf-%28EN%29
+
+* ScummVm :
+** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#c---scummvm-games
