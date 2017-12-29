@@ -26,6 +26,7 @@
 
 = Ecran =
 
+* https://github.com/recalbox/recalbox-os/wiki/Overscan-settings-%28FR%29
 * Passer par l'option overscan = ON si l'affichage est trop zoomé.
 
 = ScummVm =
