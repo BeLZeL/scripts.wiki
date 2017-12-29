@@ -1,0 +1,14 @@
+= URLs =
+
+* https://devotics.fr/jouer-avec-du-433mhz-sur-home-assistant/
+* http://blog.idleman.fr/sommaire-raspberry-pi-arduino-domotique-robotique-et-pleins-de-trucs-en-ique/
+* http://blog.idleman.fr/raspberry-pi-08-jouer-avec-les-ondes-radio/
+* http://blog.idleman.fr/raspberry-pi-10-commander-le-raspberry-pi-par-radio/
+* https://manipovore.com/raspberry-pi/raspberry-pi-domotique/
+* https://www.princetronics.com/how-to-read-433-mhz-codes-w-raspberry-pi-433-mhz-receiver/
+----
+* http://wiringpi.com/
+* http://wiringpi.com/pins/
+----
+* https://github.com/sui77/rc-switch
+* https://home-assistant.io/components/switch.rpi_rf/
