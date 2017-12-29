@@ -24,13 +24,26 @@
 * Load State : Hotkey + Y
 * Changer de shader : Hotkey + L2 / R2
 
+= Ecran =
+
+* Passer par l'option overscan = ON si l'affichage est trop zoomé.
+
+= ScummVm =
+
+* https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#c---scummvm-games
+* Suivre https://github.com/recalbox/recalbox-os/wiki/ScummVM
+* Il faut passer par SAMBA : \\RECALBOX\share\roms\scummvm
+* Il faut ensuite créer un répertoire avec l'extension obligatoire : Day of the Tentacle.scummvm
+* Ce répertoire contiendra tous les fichiers ainsi qu'un fichier vide obligatoire : tentacle.scummvm
+
+= PlayStation =
+
+* Il faut passer également par SAMBA pour les gros fichiers : \\RECALBOX\share\roms\psx
+* Si c'est un .bin, il faut le .cue correspondant
+
 = Todo =
 
-* Bordure Ecran :
-** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#b---other
-** https://github.com/recalbox/recalbox-os/wiki/Notice-%28FR%29#b---autres-probl%C3%A8mes
-** https://github.com/recalbox/recalbox-os/wiki/Overscan-settings-%28FR%29
-** https://github.com/recalbox/recalbox-os/wiki/Overscan-settings-(EN)
+
 
 * Network :
 ** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#vi---network-features
@@ -41,6 +54,3 @@
 
 * RecalBox.conf :
 ** https://github.com/recalbox/recalbox-os/wiki/recalbox.conf-%28EN%29
-
-* ScummVm :
-** https://github.com/recalbox/recalbox-os/wiki/Manual-%28EN%29#c---scummvm-games
