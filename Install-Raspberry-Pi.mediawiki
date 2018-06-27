@@ -35,6 +35,21 @@ Puis se connecter en ssh avec Putty :
  * Update
  $ sudo shutdown -r 0
 
+= Wifi =
+
+* Configure with specially for Raspberry Pi Zero W
+* Put the SD Card in PC, and edit /boot :
+** add an empty file named 'ssh'
+** create a new file 'wpa_supplicant.conf' :
+ country=FR
+ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+ update_config=1
+ network={
+ ssid="my_ssid"
+ psk="passphrase"
+ key_mgmt=WPA-PSK
+ }
+
 = Configuration =
 
 Paquets supplémentaires :
