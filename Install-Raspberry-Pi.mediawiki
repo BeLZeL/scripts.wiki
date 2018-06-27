@@ -35,7 +35,9 @@ Puis se connecter en ssh avec Putty :
  * Update
  $ sudo shutdown -r 0
 
-= Wifi =
+= Configuration =
+
+== Wifi ==
 
 * Configure with specially for Raspberry Pi Zero W
 * Put the SD Card in PC, and edit /boot :
@@ -50,8 +52,7 @@ Puis se connecter en ssh avec Putty :
  key_mgmt=WPA-PSK
  }
 
-= Configuration =
-
+== Paquets ==
 Paquets supplémentaires :
  sudo aptitude update && sudo aptitude upgrade && sudo aptitude install vim screen git
  sudo aptitude dist-upgrade
@@ -67,12 +68,16 @@ Configurer le port SSH sur 2200 :
 Monter la Freebox :
  $ sudo su
  # mkdir /media/Freebox
- # echo "//mafreebox.freebox.fr/Disque\040dur /media/Freebox cifs _netdev,rw,users,exec,iocharset=utf8,uid=1000,sec=none,file_mode=0777,dir_mode=0777 0 0" >> /etc/fstab
+ # echo "//mafreebox.freebox.fr/Disque\040dur /media/Freebox cifs _netdev,rw,users,exec,iocharset=utf8,uid=1000,sec=none,file_mode=0777,dir_mode=0777,vers=1.0 0 0" >> /etc/fstab
  # exit
 Pour tester
  $ sudo shutdown -r 0
  $ sudo mount -a
  $ ls /media/Freebox 
+
+* Voir https://doc.ubuntu-fr.org/freeboxv6
+* Voir aussi cette commande pour tester le montage avant :
+ mount -t cifs //mafreebox.freebox.fr/Disque\ dur /media/Freebox/ -o user=freebox,password=password,uid=1000,gid=1000,rw,sec=ntlm,vers=1.0
 
 == Optimized Free Space ==
 
