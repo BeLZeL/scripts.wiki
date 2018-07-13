@@ -1,0 +1,60 @@
+= Préparation =
+
+* Suivre l'installation Raspberry Pi de base.
+* Mettre les Datas sur son téléphone et activer le point d'accès mobile. Il y aura alors un mot de passe qui s'affichera dans les détails (mdp telephone), ainsi que le nom du point d'accès (AndroidAP)
+* Pour le wifi, ajouter ceci pour wpa_supplicant.conf :
+<pre>
+country=FR
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+	
+network={
+ssid="AndroidAP"
+psk="mdp telephone"
+key_mgmt=WPA-PSK
+}
+</pre>
+
+* Passer le clavier en Fr : <code>sudo raspi-config / Keyboard Layout</code>
+
+= Installation =
+
+* Paquets supplémentaires : <code>sudo aptitude update ; sudo aptitude upgrade -y ; sudo aptitude install rpi-update dnsmasq -y</code>
+* Lancer ensuite : <code>sudo rpi-update</code>
+* Autoriser le foward avec l'une ou l'autre des commandes :
+** <code>sudo sysctl -w net.ipv4.ip_forward=1</code>
+** <code>sudo nano /etc/sysctl.conf</code> et décommenter <code>net.ipv4.ip_forward=1</code>
+* Enfin <code>sudo reboot</code>
+
+= Iptables =
+
+* Pour autoriser le trafic à passer : <code>sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE</code>
+* Pour retrouver la conf après reboot : <code>sudo aptitude install iptables-persistent</code>
+* '''N'installez le paquet qu'après avoir configuré correctement iptables et que tout fonctionne déjà.'''
+
+= Dnsmasq =
+
+* Etape facultative, je n'ai pas trop compris si c'était nécessaire : 
+<pre>
+$ sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig
+$ sudo nano /etc/dnsmasq.conf
+interface=eth0
+listen-address=169.254.146.47 # Ip assigned to eth0 on RPi
+bind-interfaces      # Bind to the interface to make sure we aren't sending things elsewhere  
+server=8.8.8.8       # Forward DNS requests to Google DNS  
+domain-needed        # Don't forward short names  
+bogus-priv           # Never forward addresses in the non-routed address spaces.  
+dhcp-range=169.254.146.50,169.254.146.150,12h # Assign IP addresses with a 12 hour lease time
+$sudo reboot
+</pre>
+
+= On Connected PC =
+
+Set static ip : 
+* IP : 169.254.146.55
+* Masque : 255.255.255.0
+* Passerelle : 169.254.146.47
+* Serveur DNS : 8.8.8.8
+
+= Liens =
+* https://www.raspberrypi.org/forums/viewtopic.php?t=132674
